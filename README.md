@@ -1,4 +1,4 @@
-# reflow-lines
+# reflow
 
 Retroactive re-flow tooling for the bevry-vibes [wrapping rule](https://github.com/bevry-vibes/skills/blob/main/conventions.md): unwraps width-driven wrapping in authored prose and re-breaks it at sentence and clause boundaries, so a document reads one thought per line no matter what column it was wrapped at.
 
