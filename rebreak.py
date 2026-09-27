@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Re-break joined segments at sentence/clause boundaries using
-deepseek-v4-flash via the `pi` CLI.
+deepseek-flash via the `pi` CLI.
 
 Usage:
     rebreak.py <repo_dir>
@@ -36,7 +36,7 @@ PROMPT = """You re-flow prose line breaks. Below are numbered segments. For each
 """
 
 PI = [
-    "pi", "--provider", "deepseek", "--model", "deepseek-v4-flash",
+    "pi", "--provider", "deepseek", "--model", "deepseek-flash",
     "--no-tools", "--no-session", "--no-context-files", "--thinking", "off",
 ]
 
