@@ -11,6 +11,7 @@ Modes by file extension (comment modes strip the comment-prefix tokens in
 the invariant, since the join consumes those tokens):
     .md / .markdown           markdown
     .zig / .rs                //, ///, //!  line comments
+    .js / .mjs / .cjs / .astro          //  line comments
     .py / .ps1 / .psm1 / .yml / .yaml   # line comments
     .ts / .d.ts               /** */ doc comments
 
@@ -72,6 +73,11 @@ def kind(rel):
         return "hash"
     if e == "ts":
         return "ts"
+    # JavaScript-family and Astro sources carry // line comments in the
+    # same shape as the slash mode; .astro mixes frontmatter and script
+    # bodies but the comment lines look identical.
+    if e in ("js", "mjs", "cjs", "astro"):
+        return "slash"
     return None
 
 
