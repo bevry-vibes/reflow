@@ -238,9 +238,12 @@ def process_slash(lines, manifest, rel):
                 prefix = f"{mr} "
                 for run_e in split_runs(ents, lambda e: e[1].group(4)):
                     raws = [x[0] for x in run_e]
-                    if wrap_sig(raws):
+                    text = " ".join(x[1].group(4).strip() for x in run_e)
+                    # Width-wrapped multi-line runs join and re-break; a
+                    # single long line (a previous single-line fallback)
+                    # re-breaks too.
+                    if wrap_sig(raws) or (len(raws) == 1 and len(text) > MIN_MODEL_LEN):
                         indent = run_e[0][1].group(1)
-                        text = " ".join(x[1].group(4).strip() for x in run_e)
                         entry = {"line": len(out), "kind": "slash",
                                  "first_prefix": f"{indent}{prefix}",
                                  "rest_prefix": f"{indent}{prefix}", "text": text}
