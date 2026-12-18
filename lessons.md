@@ -91,6 +91,10 @@ to do.
 - A `+ `-prefixed continuation line (math, not a list) dodges `[-*+]` list
   detection and hides a seam from block collection.
 
+## Hash comment banners and help headings are structural (bit skills/menu.ps1 2026-12-18)
+
+`process_hash` treated every adjacent `#` line as one paragraph, so it joined `# ---...---` banner separators with the function summary and joined `.PARAMETER` help headings with their descriptions. Treat punctuation-only separators, PowerShell dot-keyword help headings (`.PARAMETER`, `.SYNOPSIS`, ...), and comment directives (`#!`, `#Requires`, `#region`, `#endregion`) as standalone structural lines that break the paragraph run.
+
 ## Model invocation gotchas
 
 - The default `pi` call is `pi --provider deepseek --model deepseek-flash --no-tools --no-session --no-context-files --thinking off -p @<file>`. Pass the prompt via `@file` so long batches do not hit argv limits. `--no-session` keeps the run ephemeral.

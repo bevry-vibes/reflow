@@ -39,6 +39,9 @@ LIST = re.compile(r"^(\s*)([-*+]|\d{1,3}[.)]|[a-z][.)]|\([a-z0-9]{1,3}\))(\s+)(.
 LIST_ITEM = re.compile(r"^\s*((\d{1,2}[.)])|[-*+]|\([a-z0-9]{1,3}\))(\s|$)")
 SLASH_COMMENT = re.compile(r"^(\s*)(//!|//+)( ?)(.*)$")
 HASH_COMMENT = re.compile(r"^(\s*)(#)( ?)(.*)$")
+HASH_SEPARATOR = re.compile(r"^[-=*_~]{3,}$")
+HASH_HELP_HEADING = re.compile(r"^\.[A-Za-z][A-Za-z0-9_-]*(?:\s|$)")
+HASH_DIRECTIVE = re.compile(r"^(?:Requires\b|region\b|endregion\b)")
 TS_OPEN = re.compile(r"^(\s*)/\*\*(.*)$")
 TS_BODY = re.compile(r"^(\s*)\*( ?)(.*)$")
 
@@ -254,6 +257,16 @@ def process_slash(lines, manifest, rel):
     return out
 
 
+def hash_structural(line, match):
+    stripped = match.group(4).strip()
+    return (
+        HASH_SEPARATOR.match(stripped) is not None
+        or HASH_HELP_HEADING.match(stripped) is not None
+        or HASH_DIRECTIVE.match(stripped) is not None
+        or line.lstrip().startswith("#!")
+    )
+
+
 def process_hash(lines, manifest, rel):
     out = []
     i, n = 0, len(lines)
@@ -270,7 +283,7 @@ def process_hash(lines, manifest, rel):
         pieces, cur = [], []
         for ln in run:
             mm = HASH_COMMENT.match(ln)
-            if mm.group(4).strip() == "":
+            if mm.group(4).strip() == "" or hash_structural(ln, mm):
                 if cur:
                     pieces.append(("para", cur))
                     cur = []
