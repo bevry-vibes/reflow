@@ -93,7 +93,7 @@ to do.
 
 ## Hash comment banners and help headings are structural (bit skills/menu.ps1 2026-12-18)
 
-`process_hash` treated every adjacent `#` line as one paragraph, so it joined `# ---...---` banner separators with the function summary and joined `.PARAMETER` help headings with their descriptions. Treat punctuation-only separators, PowerShell dot-keyword help headings (`.PARAMETER`, `.SYNOPSIS`, ...), and comment directives (`#!`, `#Requires`, `#region`, `#endregion`) as standalone structural lines that break the paragraph run.
+`process_hash` treated every adjacent `#` line as one paragraph, so it joined `# ---...---` banner separators with the function summary and joined `.PARAMETER` help headings with their descriptions. Treat punctuation-only separators, PowerShell dot-keyword help headings (`.PARAMETER`, `.SYNOPSIS`, ...), comment directives (`#!`, `#Requires`, `#region`, `#endregion`, `yaml-language-server:`), and indented comment lines as standalone structural lines that break the paragraph run. Limit help headings to the PowerShell help keywords so prose such as `# .app duplication` and `# .NET call` stays prose. Keep indented comment lines structural so usage commands and aligned legends stay verbatim instead of collapsing into one line.
 
 ## Model invocation gotchas
 

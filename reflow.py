@@ -40,8 +40,8 @@ LIST_ITEM = re.compile(r"^\s*((\d{1,2}[.)])|[-*+]|\([a-z0-9]{1,3}\))(\s|$)")
 SLASH_COMMENT = re.compile(r"^(\s*)(//!|//+)( ?)(.*)$")
 HASH_COMMENT = re.compile(r"^(\s*)(#)( ?)(.*)$")
 HASH_SEPARATOR = re.compile(r"^[-=*_~]{3,}$")
-HASH_HELP_HEADING = re.compile(r"^\.[A-Za-z][A-Za-z0-9_-]*(?:\s|$)")
-HASH_DIRECTIVE = re.compile(r"^(?:Requires\b|region\b|endregion\b)")
+HASH_HELP_HEADING = re.compile(r"^\.(?:SYNOPSIS|DESCRIPTION|PARAMETER|EXAMPLE|INPUTS|OUTPUTS|NOTES|LINK|COMPONENT|ROLE|FUNCTIONALITY|FORWARDHELPTARGETNAME|FORWARDHELPHELP|EXTERNALHELP|REMARKS)(?:\s|$)", re.IGNORECASE)
+HASH_DIRECTIVE = re.compile(r"^(?:Requires\b|region\b|endregion\b|yaml-language-server:)")
 TS_OPEN = re.compile(r"^(\s*)/\*\*(.*)$")
 TS_BODY = re.compile(r"^(\s*)\*( ?)(.*)$")
 
@@ -260,7 +260,8 @@ def process_slash(lines, manifest, rel):
 def hash_structural(line, match):
     stripped = match.group(4).strip()
     return (
-        HASH_SEPARATOR.match(stripped) is not None
+        match.group(4)[:1].isspace()
+        or HASH_SEPARATOR.match(stripped) is not None
         or HASH_HELP_HEADING.match(stripped) is not None
         or HASH_DIRECTIVE.match(stripped) is not None
         or line.lstrip().startswith("#!")
