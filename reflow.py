@@ -42,6 +42,8 @@ HASH_COMMENT = re.compile(r"^(\s*)(#)( ?)(.*)$")
 HASH_SEPARATOR = re.compile(r"^[-=*_~]{3,}$")
 HASH_HELP_HEADING = re.compile(r"^\.(?:SYNOPSIS|DESCRIPTION|PARAMETER|EXAMPLE|INPUTS|OUTPUTS|NOTES|LINK|COMPONENT|ROLE|FUNCTIONALITY|FORWARDHELPTARGETNAME|FORWARDHELPHELP|EXTERNALHELP|REMARKS)(?:\s|$)", re.IGNORECASE)
 HASH_DIRECTIVE = re.compile(r"^(?:Requires\b|region\b|endregion\b|yaml-language-server:)")
+HASH_LABEL_HEADING = re.compile(r"^(?:Usage|Examples?|Options|Commands|Modes|Arguments|Exit codes|Notes?):", re.IGNORECASE)
+HASH_URL_LINE = re.compile(r"^https?://\S+$")
 TS_OPEN = re.compile(r"^(\s*)/\*\*(.*)$")
 TS_BODY = re.compile(r"^(\s*)\*( ?)(.*)$")
 
@@ -260,6 +262,8 @@ def hash_structural(line, match):
         or HASH_SEPARATOR.match(stripped) is not None
         or HASH_HELP_HEADING.match(stripped) is not None
         or HASH_DIRECTIVE.match(stripped) is not None
+        or HASH_LABEL_HEADING.match(stripped) is not None
+        or HASH_URL_LINE.match(stripped) is not None
         or line.lstrip().startswith("#!")
     )
 
