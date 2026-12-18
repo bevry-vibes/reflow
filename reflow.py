@@ -76,9 +76,7 @@ def kind(rel):
         return "hash"
     if e == "ts":
         return "ts"
-    # JavaScript-family and Astro sources carry // line comments in the
-    # same shape as the slash mode; .astro mixes frontmatter and script
-    # bodies but the comment lines look identical.
+    # JavaScript-family and Astro sources carry // line comments in the same shape as the slash mode; .astro mixes frontmatter and script bodies but the comment lines look identical.
     if e in ("js", "mjs", "cjs", "astro"):
         return "slash"
     return None
@@ -242,9 +240,7 @@ def process_slash(lines, manifest, rel):
                 for run_e in split_runs(ents, lambda e: e[1].group(4)):
                     raws = [x[0] for x in run_e]
                     text = " ".join(x[1].group(4).strip() for x in run_e)
-                    # Width-wrapped multi-line runs join and re-break; a
-                    # single long line (a previous single-line fallback)
-                    # re-breaks too.
+                    # Width-wrapped multi-line runs join and re-break; a single long line (a previous single-line fallback) re-breaks too.
                     if wrap_sig(raws) or (len(raws) == 1 and len(text) > MIN_MODEL_LEN):
                         indent = run_e[0][1].group(1)
                         entry = {"line": len(out), "kind": "slash",
