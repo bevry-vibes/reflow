@@ -93,16 +93,12 @@ to do.
 
 ## Model invocation gotchas
 
-- `pi --provider deepseek --model deepseek-v4-flash --no-tools --no-session
-  --no-context-files --thinking off -p @<file>` is the current call; pass the
-  prompt via `@file` so long batches don't hit argv limits.
-- Batch small (~10 segments). Long batches truncated responses; a parallel
-  run against ollama cloud throttled (a `'choices'` KeyError = non-200
-  response). Re-request only the segments that failed validation, then let
-  the rest fall back to single-line (still conformant).
-- `think:false` via ollama's `/api/chat` backfired — the model narrated its
-  reasoning into the content and responses got slower/dirtier. Prefer the
-  plain `/v1/chat/completions` path (or `pi` above) over `think` toggles.
+- The default `pi` call is `pi --provider deepseek --model deepseek-flash --no-tools --no-session --no-context-files --thinking off -p @<file>`. Pass the prompt via `@file` so long batches do not hit argv limits. `--no-session` keeps the run ephemeral.
+- `opencode` has no ephemeral flag. Use `opencode run --standalone --format json --archived --model=opencode/deepseek-v4.1-flash-free` with the prompt on stdin. Parse `sessionID` from the JSON events and delete every session with `opencode session delete --standalone <id>`; delete in a `finally` block so failures do not leave sessions behind.
+- `freehand` has no no-session flag. Set a temporary `FREEHAND_HOME` per call, copy `config.json` and `models.json`, link `auth.json`, and remove the directory after the run. Use `freehand --effort low -p -` with the prompt on stdin. Pin transport with `--provider openai-chat --api-base <endpoint> --model <served id>` when needed, and use `--api-key-env` for the key variable name, never a literal key.
+- `fm` is Apple's one-shot Foundation Models CLI (`fm respond --no-stream --greedy`). Read the prompt from stdin and never pass `--save-transcript`; then no session is stored. `ai-export` used `fm respond --no-stream --greedy` briefly for title generation before replacing it with Desert Ant Title.
+- Batch small (~10 segments). Long batches truncated responses; a parallel run against ollama cloud throttled (a `'choices'` KeyError = non-200 response). Re-request only the segments that failed validation, then let the rest fall back to single-line (still conformant).
+- `think:false` via ollama's `/api/chat` backfired — the model narrated its reasoning into the content and responses got slower/dirtier. Prefer the plain `/v1/chat/completions` path (or `pi` above) over `think` toggles.
 
 ## Preserve structure verbatim
 
